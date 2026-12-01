@@ -14,6 +14,9 @@ jobs:
       - name: Unzip project
         run: unzip -q WusoolAlhay-with-build*.zip
 
+      - name: Fix missing import
+        run: sed -i '3i import androidx.compose.foundation.layout.padding' WusoolAlhay/app/src/main/java/com/wusool/alhay/Theme.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
